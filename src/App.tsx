@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, ArrowUpRight, Bell, Bookmark, Check, CheckCheck, ChevronDown, ChevronLeft, ChevronRight, CircleHelp, Clock3, Code2, ExternalLink, Flame, Menu, Moon, Search, Settings2, Sun, X } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Bell, Bookmark, Check, CheckCheck, ChevronDown, ChevronLeft, ChevronRight, CircleHelp, Clock3, Code2, Menu, Moon, Search, Settings2, Sun, X } from 'lucide-react';
 import { languages, lessonsFor, courseTitle, challenges, projects, categories } from './data/catalog';
 import type { Language, Lesson, Challenge, Project } from './data/catalog';
 import { Badge, CodeBlock, CourseCard, CourseArt, Empty, Icon, LanguageMark, ProgressBar } from './components/ui';
