@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 export type Progress = { completed: string[]; saved: string[]; projects: Record<string, number[]>; drafts: Record<string,string>; reviewed: string[]; activity: Record<string,number>; minutes: number };
 export const todayKey = (date = new Date()) => `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;
 const empty: Progress = {completed:[],saved:[],projects:{},drafts:{},reviewed:[],activity:{},minutes:0};
@@ -19,7 +19,8 @@ export function readProgress():Progress {
 export function useProgress() {
  const [progress,setProgress] = useState<Progress>(readProgress);
  const [storageError,setStorageError]=useState(false);
- function update(transform:(current:Progress)=>Progress) {setProgress(current=>{const next=transform(current);try{localStorage.setItem('devspace-progress-v1',JSON.stringify(next));setStorageError(false);}catch{setStorageError(true);}return next;});}
+ const update = useCallback((transform:(current:Progress)=>Progress) => setProgress(transform), []);
+ useEffect(()=>{try{localStorage.setItem('devspace-progress-v1',JSON.stringify(progress));setStorageError(false);}catch{setStorageError(true);}},[progress]);
  return {progress,update,storageError};
 }
 export function streakFor(activity:Record<string,number>):number {
